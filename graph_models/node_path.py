@@ -123,7 +123,7 @@ class NodePath:
             x = self.p[self.index]
             self.index += 1
             return x
-        return None 
+        raise StopIteration 
 
     def __len__(self):
         return len(self.p)

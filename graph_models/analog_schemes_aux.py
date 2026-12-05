@@ -259,6 +259,38 @@ def connect_subgraphs__prior_to_current(prior_sg:defaultdict,current_sg:defaultd
             new_sg[node_pair[1]] |= {node_pair[0]}  
     return new_sg 
 
+"""
+a simpler, more general-purpose scheme to the function<connect_subgraphs__prior_to_current>.
+
+If `dsg` is set to True, the sources nodes of all edges are of `prior_sg`. 
+"""
+# NOTE: scheme does NOT guarantee every node of `prior_sg` connected to a node in `current_sg`.
+def connect_subgraphs__prior_to_current_v2(prior_sg:defaultdict,current_sg:defaultdict,\
+    is_dsg:bool,sg2sg_conn_ratios,prg): 
+
+    assert 0. <= sg2sg_conn_ratios[0] <= 1.
+    assert 0. <= sg2sg_conn_ratios[1] <= 1.
+
+    prg_ = prg__single_to_int(prg)
+
+    num_source = ceil(len(prior_sg) * sg2sg_conn_ratios[0])
+    source_nodes = prg_choose_n(sorted(prior_sg.keys()),num_source,prg_,is_unique_picker=True) 
+
+    targets_per_source = ceil(len(current_sg) * sg2sg_conn_ratios[1])
+    target_list = sorted(current_sg.keys()) 
+
+    new_sg = (MicroGraph(prior_sg) + MicroGraph(current_sg)).dg 
+
+    unique_target_nodes = set() 
+    for s in source_nodes:
+        q = prg_choose_n(deepcopy(target_list),targets_per_source,prg_,is_unique_picker=True)
+        for q_ in q: 
+            new_sg[s] |= {q_} 
+            if not is_dsg: 
+                new_sg[q_] |= {s}
+        unique_target_nodes |= set(q)  
+    return new_sg,source_nodes,unique_target_nodes
+
 #------------------------------------------------------------------------------------------------------------------
 #------------------------------------------------------------------------------------------------------------------
 

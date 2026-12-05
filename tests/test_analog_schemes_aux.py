@@ -26,7 +26,7 @@ def graph__sample_ASCHEME():
 def graph__sample_ASCHEME2(): 
     return defaultdict(set,\
         {0:{1,2,3},\
-        1:{},\
+        1:set(),\
         2:{6,9,11},\
         3:{0},\
         4:{3,5,9},\

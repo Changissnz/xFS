@@ -3,7 +3,7 @@ from graph_models.micrograph import *
 from .bool_rules import * 
 from types import MethodType,FunctionType
 from morebs2.graph_basics import is_undirected_graph
-from morebs2.numerical_generator import prg_choose_n,default_std_Python_prng
+from morebs2.numerical_generator import prg_choose_n,prg__single_to_int,default_std_Python_prng
 from morebs2.measures import zero_div
 
 # TODO: test this. 
@@ -54,7 +54,7 @@ class CNFGraphMask:
             prng = default_std_Python_prng()
 
         for n in npath: 
-            assert n in G 
+            assert n in G, "{} not in graph".format(n) 
 
         self.npath = npath 
         self.G = G 
@@ -81,13 +81,14 @@ class CNFGraphMask:
         return
 
     def connect_phase_2(self): 
+        prg_ = prg__single_to_int(self.prng)
         for (i,x) in enumerate(self.neighbor_sets): 
             X = sorted(x) 
             n = ceil(self.ppotential * len(X))
             if n == 0: 
                 self.neighbor_sets[i] = set() 
                 continue 
-            X_ = prg_choose_n(X,n,self.prng,is_unique_picker=True)
+            X_ = prg_choose_n(X,n,prg_,is_unique_picker=True)
             self.neighbor_sets[i] = set(X_) 
         return
 

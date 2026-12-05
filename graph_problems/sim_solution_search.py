@@ -1,4 +1,5 @@
-from .rnb_ext import * 
+from .rnb import * 
+import time 
 
 # NOTE: planned only for <RNBot> at this time. 
 """
@@ -90,3 +91,22 @@ class SimulationSolutionSearch:
 
         if self.verbose: print("=/++\\==/++\\=" * 20) 
         self.sim_env2 = C_ 
+
+    def exec(self):
+
+        t = time.time() 
+        durations = [] 
+        while not self.fin_stat: 
+            t2 = time.time() 
+            self.process_one()
+            d = time.time() - t2
+            durations.append(d) 
+            print("-- timenga: ",d)
+        durations.pop(-1)
+        print("\n\naverage duration: ",np.mean(durations))
+
+        Q = [q[2] for q in self.results]
+        print("\n\nSCORES")
+        for (i,q) in enumerate(Q): 
+            print("PRNG #{} --> {}".format(i,q)) 
+        return self.results,self.best,durations
