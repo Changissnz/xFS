@@ -1,4 +1,5 @@
 from graph_models.graph_gen import * 
+from graph_models.community import * 
 from quant.cng import * 
 import unittest
 
@@ -166,6 +167,31 @@ class OtherGraphGeneratorFunctionsClass(unittest.TestCase):
         assert does_path_exist(G2,[0,1,2])
         assert does_path_exist(G2,[3,2,1])
         assert does_path_exist(G2,[3,2]) 
+
+    """
+    demonstrates timeliness of method for directed graph of 
+    degree > 50 
+    """
+    def test__graph_to_one_component__case_1(self):
+
+        is_dsg = True 
+        prg = prg__LCG(235.54,-234,252.6346,7632.1) 
+        is_realtime_gen = True 
+        vertex_degree = 80  
+        edge_connectivity = 0.08 
+
+        G = GraphGen(is_dsg,prg,is_realtime_gen,\
+            vertex_degree,edge_connectivity,verbose=False)
+        G.full_run() 
+
+        g = graph_to_one_component(G.d,prg,fast_mode=True,verbose=False)
+        stat = is_directed_graph(g) 
+
+        assert stat 
+
+        g2 = directed_to_undirected_graph(g) 
+
+        assert graph_component_size(g2) == 1
 
 if __name__ == '__main__':
     unittest.main()

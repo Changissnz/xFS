@@ -35,7 +35,7 @@ def graph__sample_NONOPON():
         gaa.extend() 
 
     D = gaa.d
-    D = graph_to_one_component(D,prg,True) 
+    D = graph_to_one_component(D,prg,False,True) 
     return D,prg,prg2 
 
 def graph__sample_NONAVOID(): 

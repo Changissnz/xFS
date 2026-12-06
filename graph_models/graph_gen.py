@@ -19,10 +19,20 @@ draws the minumum number of edges for a graph, directed
 or undirected, to be one component (all nodes are connected). 
 Selection of unconnected node pairs for edges done by PRNG 
 `prg`. 
-"""
-def graph_to_one_component(G:defaultdict,prg,verbose=False): 
 
-    gx = GraphComponentDecomposition(G) 
+Set `fast_mode` to True, in the event of a directed graph `G` with 
+> 50 nodes. This will allow for manageable runtime in computing 
+graph components. 
+"""
+def graph_to_one_component(G:defaultdict,prg,fast_mode:bool=False,verbose=False): 
+
+    G_ = G 
+    if fast_mode: 
+        G_ = directed_to_undirected_graph(deepcopy(G))  
+
+    stat = is_directed_graph(G)
+
+    gx = GraphComponentDecomposition(G_)  
     gx.decompose() 
 
     if gx.is_directed: 
@@ -43,7 +53,7 @@ def graph_to_one_component(G:defaultdict,prg,verbose=False):
         n0,n1 = c0[i0],c1[i1]
 
         G[n0] |= {n1} 
-        if not gx.is_directed: 
+        if not stat: 
             G[n1] |= {n0}  
     return G 
 
