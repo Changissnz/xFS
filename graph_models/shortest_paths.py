@@ -209,7 +209,7 @@ def fetch_paths_from_node_to_nodeset(P,node,nodeset):
     return P2 
 
 """
-P := dict, (source node, target node) -> NodePath 
+P := dict, (source node, target node) -> <NodePath> OR list of <NodePath>s 
 """
 def fetch_paths_for_source_or_target(P,nodeset,is_source:bool): 
     i = 0 if is_source else 1 

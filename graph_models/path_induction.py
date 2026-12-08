@@ -6,6 +6,9 @@ from morebs2.numerical_generator import modulo_in_range,prg__single_to_int
 Used to induce additional paths to any target node, starting from 
 reference node. Induction uses available path information `P`, 
     P: target node -> list<paths>. 
+
+Consider <PathInduction> to primarily act as path elongation between 
+a reference and a present node in `P`. 
 """
 class PathInduction: 
 
@@ -253,13 +256,3 @@ class PathInduction:
                     if subq.cost() < c: 
                         D[st] = subq 
         return D 
-
-#-------------------------------------------------------------------------------
-
-class PathSelector: 
-
-    def __init__(self,P,st_nodemap):
-        # source node -> target node 
-        self.st_nodemap = st_nodemap
-        return
-        

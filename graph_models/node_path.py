@@ -198,6 +198,12 @@ class NodePath:
         if node not in self.p: return None 
         return self.p.index(node) 
 
+    def subpath(self,start_index,end_index):
+        assert 0 <= start_index < end_index <= len(self) 
+        px = deepcopy(self.p[start_index:end_index])
+        pw_ = deepcopy(self.pweights[start_index:end_index-1]) 
+        return NodePath.preload(px,pw_) 
+
     def head_subpath(self,index,include_first:bool=True): 
         assert 0 <= index < len(self.p) 
 
