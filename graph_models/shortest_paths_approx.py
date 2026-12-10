@@ -222,14 +222,9 @@ class ShortestPathsApproximator:
         bdfs = BDFSCache(ref_node,D,is_bfs=not self.is_dfs,\
             prg=self.prg,edge_cost_function=self.edge_cost_function,num_paths_per_node=1,\
             max_search_radius=self.max_subgraph_radius) 
-        bdfs.exec() 
-        Q = bdfs.min_paths
-        ks = set(Q.keys()) 
-        for k in ks: 
-            if len(Q[k]) == 0: 
-                del Q[k]
-        return {(ref_node,k):v[0] for k,v in Q.items()} 
-
+        bdfs.exec()
+        return bdfs.path_map_to_e2s_format() 
+        
     #------------------------------------------------------------------------------------------
 
     """

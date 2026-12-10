@@ -240,5 +240,20 @@ class ExprTreeClass(unittest.TestCase):
         e.process()
         assert e.parsedEas == False
 
+
+class ExprTreeOtherFunctions(unittest.TestCase):
+
+    def test__expr_string_to_setseq__case_1(self): 
+
+        S = "(f | t | y) & (!y | 5|r)"
+        q = expr_string_to_setseq(S) 
+        assert q == [{'f', 't', 'y'}, {'5', '!y', 'r'}]
+
+        S2 = '(C | !D) & (C | !D) & (!E | B | D) & (B | A | C) & (B | D) & (A | D) & (A | D) & (!A | !C | !E)'
+        q2 = expr_string_to_setseq(S2) 
+
+        assert q2 == [{'!D', 'C'}, {'!D', 'C'}, {'B', '!E', 'D'}, {'A', 'B', 'C'}, {'B', 'D'}, \
+            {'A', 'D'}, {'A', 'D'}, {'!C', '!E', '!A'}]
+
 if __name__ == "__main__":
     unittest.main()

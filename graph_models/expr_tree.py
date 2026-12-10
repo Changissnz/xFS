@@ -11,6 +11,28 @@ FIRST_PARENTHESIS_EXP2 = r"(?<=(\())(\(.*\))(?=(.*\())"
 
 OPERATOR_OR_OPERAND = r"(\w+|[!|&])"
 
+"""
+converts a string, representing a boolean expression of 
+variables in CNF, to a sequence of sets, every set variables 
+from that string. 
+"""
+def expr_string_to_setseq(S): 
+
+    s0 = S.split("&") 
+
+    q = [] 
+    for s_ in s0: 
+        s1 = s_ 
+        if "(" in s_: 
+            assert ")" in s_ 
+            i0 = s_.index("(")
+            i1 = s_.index(")") 
+            s1 = s_[i0+1:i1] 
+
+        s2 = set(s1.split("|")) 
+        s2 = {s2_.strip() for s2_ in s2} 
+        q.append(s2) 
+    return q 
 
 class ExprTreeNode:
 

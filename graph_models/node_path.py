@@ -270,11 +270,26 @@ class XFSCache:
         # used to keep track of previous move
         self.previous_edges = [] 
 
+        # target node -> list of paths
         self.min_paths = defaultdict(list)
         self.init_cache() 
         self.touched_nodes = set([self.reference]) 
         self.fin_stat = False 
 
+    """
+    return:
+    - a dict of the format, 
+        (`start_node`,target node) -> first path from `min_paths[target node]`
+    """
+    def path_map_to_e2s_format(self): 
+
+        D = dict() 
+
+        for t,ps in self.min_paths.items(): 
+            if len(ps) == 0: continue 
+
+            D[(self.start_node,t)] = ps[0] 
+        return D
 
     def init_cache(self):
         self.reference = deepcopy(self.start_node)
