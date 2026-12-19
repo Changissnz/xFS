@@ -184,3 +184,16 @@ what decisions the PRNG was responsible for. Thus, users would have a relatively
 time knowing what decisions are sub-optimal. Users can analyze the code implementation to 
 determine the specific decisions the PRNG mapped to, post-simulation. But code is not 
 provided in this project to convenience that.  
+
+### [!] NOTE: 
+
+There seems to be a low-level issue with the Python programming language. The function 
+`deepcopy` does not properly copy more advanced classes. This limitation means that PRNGs more 
+complex than the typical linear congruential generator cannot be copied. And PRNGs are used by 
+each of these bots. Therefore, when the "SimulationSolutionSearch" iterates through each of the 
+PRNGs to test in the bot, the bot copy may not be the original. Instead, the bot copy would be 
+the original AFTER some arbitrary number of iterations. 
+
+These bots, in and of themselves, seem to be deterministic by preliminary testing, so far. 
+However, the "SimulationSolutionSearch" yields inconsistent results because of the Python 
+`deepcopy` limitation described. 
