@@ -99,7 +99,7 @@ class PIBot(SimpleHMMEnv__TwoAgents):
             self.defender.set_prg(prg) 
             return 
 
-        self.environment.prg = prg  
+        self.prg = prg  
 
     @staticmethod
     def default_generate_instance(offendor_prg,defender_prg,env_prg,offendor_lcg_delta_pattern_type,\

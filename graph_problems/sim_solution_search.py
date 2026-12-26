@@ -16,10 +16,11 @@ class SimulationSolutionSearch:
     # CAUTION: no error-checking of parameters 
     def __init__(self,sim_env,sim_env_run_function,prng_seq,\
         sim_env_prng_assignment_function,sim_mode_shift_function,\
-        simsol_fetch_function,simsol_cmp_function,verbose=False): 
+        simsol_fetch_function,simsol_cmp_function,verbose=False,\
+        env_copy_func=deepcopy):  
         self.sim_env = sim_env 
         # copy of sim_env for mode shift
-        self.sim_env2 = deepcopy(self.sim_env) 
+        self.sim_env2 = env_copy_func(self.sim_env) 
         # f(`sim_env`)
         self.sim_env_run_function = sim_env_run_function
         self.prng_seq = prng_seq 
@@ -32,7 +33,8 @@ class SimulationSolutionSearch:
         # f(`sim_env0`,`sim_env1`) -> ?sim_env0 is better? 
         self.simsol_cmp_function = simsol_cmp_function
 
-        self.verbose = verbose 
+        self.verbose = verbose
+        self.env_copy_func = env_copy_func  
         self.active_prng = self.prng_seq.pop(0) 
 
         self.best = [None,None,None]
@@ -53,12 +55,12 @@ class SimulationSolutionSearch:
         self.sim_env_prng_assignment_function(self.sim_env2,prng) 
 
         G = self.active_prng 
-        C_ = deepcopy(self.sim_env2) 
+        C_ = self.env_copy_func(self.sim_env2) 
         print("\t\tRunning simulation {}".format(self.i))
         self.i += 1 
         
         self.sim_env_run_function(self.sim_env2)
-        C = deepcopy(self.sim_env2) 
+        C = self.env_copy_func(self.sim_env2) 
         S = self.simsol_fetch_function(self.sim_env2)
 
         self.results.append((G,C,S)) 
@@ -84,7 +86,7 @@ class SimulationSolutionSearch:
                 self.active_prng = self.prng_seq.pop(0) 
 
             # reset to original sim_env 
-            self.sim_env2 = deepcopy(self.sim_env)
+            self.sim_env2 = self.env_copy_func(self.sim_env)
 
             if self.verbose: print("=/++\\==/++\\=" * 20) 
             return 
