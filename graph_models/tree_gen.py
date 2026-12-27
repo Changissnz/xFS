@@ -72,7 +72,9 @@ class TreeGen:
         leaves = {self.ctr_function() for _ in range(num_new_leaves)} 
         self.d[leaf_node] |= leaves 
         if not self.is_dsg: 
-            for l in leaves: self.d[l] |= {leaf_node} 
+            for l in leaves: self.d[l] |= {leaf_node}
+        else: 
+            for l in leaves: self.d[l] = set()  
         self.node_count += num_new_leaves
         self.leaves.extend(leaves) 
         self.leaves_partitioned.append(leaves)
