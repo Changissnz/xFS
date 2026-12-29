@@ -37,7 +37,21 @@ def is_proper_tree__single_parent_check(G,root_node):
     return True,q 
 
 """
+Operates a tree. If `fully_verify_graph` is set to True, graph `G` 
+undergoes verification of being a tree. 
 
+There are two main operations this class does. 
+
+It can calculate the path between any two connected nodes n0,n1. It 
+stores the path in memory, so future access, given the condition that 
+changes of `G` do not involve n0,n1, is of faster runtime. 
+
+It can also perform a kind of graph isomorphism of `G`, swapping any 
+two connected nodes n0,n1. There are two kinds of swaps: direct 
+pair (swapping only nodes n0 and n1 for the positions of each other), 
+and path. The path swap involves placing the parent node at the 
+location of n1, while for all other nodes of path P, connecting n0 and 
+n1, the nodes slide up one index of P. 
 """ 
 class TreeOperator: 
 
@@ -88,6 +102,7 @@ class TreeOperator:
         return 
 
     """
+    main method #1 
     """
     def path_between_nodes(self,parent_node,child_node):
 
@@ -111,12 +126,6 @@ class TreeOperator:
             x = Q.popleft() 
             t = x.tail() 
             ns = sorted(self.G[t] - set(x.p)) 
-            
-            '''
-            print("X: ",x.p)
-            print("n: ",ns)
-            print()
-            '''
             
             if child_node in ns: 
                 w = self.ecf(t,child_node)
@@ -147,9 +156,21 @@ class TreeOperator:
         return 
 
     """
+    main method #2 
+
+    If `swap_type` is set to 0, then parent node and child node identifiers 
+    swap locations on graph. 
+
+    If `swap_type` is set to 1, then swapping occurs along the path P between 
+    the parent and the child nodes. The parent node identifier takes the place 
+    of child node, and all other nodes of P slide to their upward neighboring node 
+    (in the direction from chlid to parent node). 
+
+    Graph `G` is updated by this isomorphism. Any path in the memory of `path_map` 
+    are removed if it contains nodes involved in this swap process. 
     """
     def swap_nodes(self,parent_node,child_node,swap_type:int=0):
-        assert swap_type in {0,1}#,2}
+        assert swap_type in {0,1}
 
         p = self.path_between_nodes(parent_node,child_node)
         assert type(p) != type(None) 
@@ -159,30 +180,15 @@ class TreeOperator:
             isomap = {parent_node:child_node,child_node:parent_node}
         else: 
             p_ = deepcopy(p.p)  
-
-            '''
-            if swap_type == 1: 
-                x = p_.pop(0) 
-                p_.append(x) 
-            else: 
-                x = p_.pop(-1)
-                p_.insert(0,x) 
-            '''
-            ###
-
             x = p_.pop(0) 
             p_.append(x) 
             for x0,x1 in zip(p.p,p_):
                 isomap[x0] = x1 
 
-        #print("XX")
-        #print(isomap)
         mg = MicroGraph(deepcopy(self.G)) 
         mg2 = MicroGraph.isotransform_MG(mg,deepcopy(isomap),is_partial_map=True) 
         self.G = mg2.dg 
         self.update_paths_with_isomap(isomap)
-        #print("YY")
-        #print(isomap)
         return isomap 
 
     def update_paths_with_isomap(self,isomap): 
