@@ -124,14 +124,20 @@ class MicroGraph:
         return MicroGraph(dg)
 
     @staticmethod
-    def isotransform_MG(mg,isomap):
+    def isotransform_MG(mg,isomap,is_partial_map:bool=False):
         dg = defaultdict(set)
+
+        if is_partial_map: 
+            for k in mg.dg.keys(): 
+                if k not in isomap: 
+                    isomap[k] = k 
 
         for (k,v) in mg.dg.items():
             v2 = set()
             for v_ in v:
                 assert v_ in isomap
-                v2 = v2 | {isomap[v_]}
+                v3 = isomap[v_]
+                v2 = v2 | {v3}
             assert k in isomap 
             dg[isomap[k]] = v2
         return MicroGraph(dg) 

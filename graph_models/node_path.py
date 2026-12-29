@@ -241,6 +241,26 @@ class NodePath:
                 q[p1] |= {p0} 
         return q 
 
+#--------------------------------------------------------------------------
+
+def path_map_to_e2s_format(min_paths,is_path_list:bool,reverse_paths:bool): 
+
+    D = dict() 
+
+    for t,ps in min_paths.items(): 
+        if len(ps) == 0: continue 
+
+        ps_ = ps 
+        if reverse_paths:
+            ps_ = [p_.invert() for p_ in ps_]
+
+        q = ps_ if is_path_list else ps_[0]
+
+        h,t2 = ps_[0].head(),ps_[0].tail()
+        D[(h,t2)] = q 
+    return D
+
+
 # NOTE: there are some features not yet implemented, such as 
 #           parameter<cost_func> for function<store_minpaths>. 
 """
@@ -281,15 +301,8 @@ class XFSCache:
     - a dict of the format, 
         (`start_node`,target node) -> first path from `min_paths[target node]`
     """
-    def path_map_to_e2s_format(self): 
-
-        D = dict() 
-
-        for t,ps in self.min_paths.items(): 
-            if len(ps) == 0: continue 
-
-            D[(self.start_node,t)] = ps[0] 
-        return D
+    def path_map_to_e2s_format(self,is_path_list:bool=False): 
+        return path_map_to_e2s_format(self.min_paths,is_path_list,reverse_paths=True) 
 
     def init_cache(self):
         self.reference = deepcopy(self.start_node)

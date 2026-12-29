@@ -36,7 +36,7 @@ class USGController:
 
     """
     return:
-    - cost of move, ?has terminated?, set of target nodes found 
+    - cost of move, ?not terminated?, set of target nodes found 
     """
     def move_search(self,search_index): 
         assert search_index in self.searches 
